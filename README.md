@@ -445,7 +445,7 @@ carries the fields that apply to it, plus `timestamp` and `input`; the
 sample file's first video has 51 keys.
 
 <details>
-<summary>All 58 video fields, <code>gd_lk56epmy2i5g7lzu0k</code></summary>
+<summary>All 59 video fields, <code>gd_lk56epmy2i5g7lzu0k</code></summary>
 
 | field | type | description |
 | --- | --- | --- |
@@ -507,6 +507,7 @@ sample file's first video has 51 keys.
 | `original_audio_country` | text | Country of original audio |
 | `is_web_embedded_player` | boolean | Requires web embedded player |
 | `original_audio_track_language` | text | The audio tracks language |
+| `channel_url_decoded_ag` | url | Plain-text percent-decoded version of the channel URL |
 
 </details>
 
