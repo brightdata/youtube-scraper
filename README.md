@@ -299,6 +299,8 @@ The limit is the `num_of_comments` input: 3 asked, 3 returned, in 43 seconds.
 from youtube_scraper import channels
 
 channel = channels("https://www.youtube.com/@NASA/about")[0]
+if "error" in channel:  # YouTube sometimes rate-limits a run; try again later
+    raise SystemExit(channel["error"])
 print(channel["name"], channel["handle"])
 print(channel["subscribers"], "subscribers,", channel["videos_count"], "videos,", channel["views"], "views")
 ```
@@ -316,6 +318,9 @@ The fastest call: 12 seconds.
 from youtube_scraper import channels_search
 
 for channel in channels_search("home cooking", 2):
+    if "error" in channel:
+        print("error row:", channel["error"])
+        continue
     print(channel["subscribers"], channel["name"], channel["url"])
 ```
 
@@ -331,6 +336,9 @@ from youtube_scraper import podcast
 
 playlist = "https://www.youtube.com/playlist?list=PLbnMTcZEga8QCKJvxsJVQV4uHD6bENdnP"
 for episode in podcast(playlist, 2):
+    if "error" in episode:
+        print("error row:", episode["error"])
+        continue
     print(episode["date_posted"][:10], episode["views"], "|", episode["title"][:60])
 ```
 
@@ -348,6 +356,9 @@ method for this one.
 from youtube_scraper import explore
 
 for video in explore("https://www.youtube.com/gaming/games", 2):
+    if "error" in video:
+        print("error row:", video["error"])
+        continue
     print(video["live_status"], video["views"], "|", video["title"][:50])
 ```
 
@@ -398,7 +409,8 @@ print("snapshot:", snapshot)
 while (state := status(snapshot)) not in ("ready", "failed"):
     time.sleep(10)
 print("status:", state)
-print("fetched:", fetch(snapshot)[0]["name"])
+row = fetch(snapshot)[0]
+print("fetched:", row.get("name") or row.get("error"))
 ```
 
 ```
